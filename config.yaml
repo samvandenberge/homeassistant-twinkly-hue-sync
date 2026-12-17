@@ -1,7 +1,7 @@
 name: "Twinkly Hue Multi-Color Sync"
-version: "1.0.9"
+version: "1.1.1"
 slug: "twinkly_hue_sync"
-description: "Streams a subtle twinkling multi-color palette from Philips Hue onto Twinkly Gen II RGBW strings via local UDP RT mode. Zero flash wear; respects Home Assistant toggles for instant manual override."
+description: "Streams a subtle twinkling multi-color palette from Philips Hue onto Twinkly Gen II RGBW strings via local UDP RT mode. Zero flash wear; reads hardware power directly for stutter-free streaming without HA polling conflicts."
 arch:
   - amd64
   - aarch64
@@ -13,7 +13,9 @@ startup: application
 boot: auto
 options:
   hue_room_entity: "light.woonkamer"
-  twinkly_reference_entity: "light.kerstboom"
+  twinkly_entities:
+    - "light.kerstboom"
+    - "light.kerstboom_400"
   sync_toggle_entity: "input_boolean.kerstboom_hue_sync"
   twinkle_toggle_entity: "input_boolean.kerstboom_hue_twinkle"
   adapt_white_toggle_entity: "input_boolean.kerstboom_hue_adapt_white"
@@ -26,7 +28,9 @@ options:
   hosts: []
 schema:
   hue_room_entity: str
-  twinkly_reference_entity: str
+  twinkly_entities:
+    - str
+  twinkly_reference_entity: str?
   sync_toggle_entity: str
   twinkle_toggle_entity: str
   adapt_white_toggle_entity: str
